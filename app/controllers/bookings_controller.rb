@@ -42,10 +42,10 @@ class BookingsController < ApplicationController
 
   def normalize_guest_params(p)
     {
-      id:         p.dig(:guest, :id)         || p[:guest_id],
-      first_name: p.dig(:guest, :first_name) || p[:guest_first_name],
-      last_name:  p.dig(:guest, :last_name)  || p[:guest_last_name],
-      email:      p.dig(:guest, :email)      || p[:guest_email],
+      id:         p.dig(:guest, :id)         || p.dig(:reservation, :guest_id),
+      first_name: p.dig(:guest, :first_name) || p.dig(:reservation, :guest_first_name),
+      last_name:  p.dig(:guest, :last_name)  || p.dig(:reservation, :guest_last_name),
+      email:      p.dig(:guest, :email)      || p.dig(:reservation, :guest_email),
 
       phones: (
         [p.dig(:guest, :phone)].compact.presence ||
@@ -62,7 +62,6 @@ class BookingsController < ApplicationController
   def create_guest(g)
     raise ArgumentError, "Guest is required" if g.blank?
     raise ArgumentError, "Guest email is required" if g[:email].blank?
-
     guest =
       if g[:id].present?
         Guest.find_or_initialize_by(id: g[:id])
