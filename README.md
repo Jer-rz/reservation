@@ -1,24 +1,71 @@
-# README
+# Reservation App
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Overview
 
-Things you may want to cover:
+This is a **Ruby on Rails 8** application.  
+This README provides all steps to get the project running locally on your machine.
 
-* Ruby version
+---
 
-* System dependencies
+## Requirements
 
-* Configuration
+- **Ruby version:** 3.3.3
+- **Rails version:** 8.0.2.1
+- **Database:** PostgreSQL
 
-* Database creation
+> Note: No external services, background jobs, or deployment steps are required for local development.
 
-* Database initialization
+---
 
-* How to run the test suite
+## Setup Instructions
 
-* Services (job queues, cache servers, search engines, etc.)
+1. **Clone the repository**
 
-* Deployment instructions
+```bash
+git clone https://github.com/Jer-rz/reservation.git
+cd reservation
+```
 
-* ...
+2. **Install dependencies**
+
+```bash
+bundle install
+```
+
+3. **Set up the database**
+
+```bash
+rails db:create
+rails db:migrate
+```
+
+4. **Run the Rails server**
+
+```bash
+rails server
+```
+
+Open your browser at http://localhost:3000
+.
+
+**Running Tests**
+
+This project uses RSpec for testing.
+
+**Run the full test suite**
+
+```bash
+bundle exec rspec
+```
+
+**Run a specific test file**
+
+```bash
+bundle exec rspec spec/models/guest_spec.rb
+```
+
+**Run a single test example**
+
+```bash
+bundle exec rspec spec/models/guest_spec.rb:10
+```
