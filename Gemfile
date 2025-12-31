@@ -56,7 +56,7 @@ group :development, :test do
 
   gem "faker"
 
-  gem "shoulda-matchers", "~> 6.5"
+  gem "shoulda-matchers", "~> 7.0"
 
   gem "dotenv-rails"
 end
